@@ -425,7 +425,7 @@ Then update `frontend/eas.json` → `build.production.env.EXPO_PUBLIC_API_URL` w
 
 ## Production AI Configuration
 
-Production's shared AI deployment is `gpt-5.4-mini`, and its deployment name and input/output prices are Bicep parameters passed explicitly by `.github/workflows/deploy.yml` (`0.20` and `1.20` USD per 1M tokens). The workflow deploys `infra/main.bicep` on every push to `main`; manual `az containerapp update --set-env-vars` changes to these values are overwritten by the next deploy.
+Production's shared AI deployment is `gpt-6-luna` (deployments on the shared `ai-misc-proj-resource` are named after the model they serve), and its deployment name and input/output prices are Bicep parameters passed explicitly by `.github/workflows/deploy.yml` (`0.20` and `1.20` USD per 1M tokens). The workflow deploys `infra/main.bicep` on every push to `main`; manual `az containerapp update --set-env-vars` changes to these values are overwritten by the next deploy.
 
 Before changing the deployment, update both prices and run `make evals` plus the photo re-baseline required by AGENTS.md §18. Per-workload deployments would need new Bicep parameters; none are used today, so all workloads use the shared deployment. Per-workload reasoning effort and the Coach limits (`MaxToolIterations`, `MaxConsecutiveToolErrors`) come from `AzureOpenAI:Workloads` in `backend/src/GutAI.Api/appsettings.json`, the same values `make evals` evaluates.
 
@@ -485,7 +485,7 @@ The evaluation harnesses are run manually on demand, never on a schedule or in G
   make evals
   ```
 
-- The runner loads `AzureOpenAI` from `backend/src/GutAI.Api/appsettings.json` and overlays `backend/src/GutAI.Api/appsettings.Development.json`; existing environment variables override those values, and `AZURE_OPENAI_ENDPOINT` overrides the endpoint. Pricing defaults to $0.20 input / $1.20 output per 1M tokens for the `gpt-5.4-mini` deployment (gpt-5.6-luna list prices); override with `EVAL_INPUT_PER_1M` and `EVAL_OUTPUT_PER_1M`. `EVAL_SUITE` defaults to `all` and `EVAL_REPEAT` to `1`.
+- The runner loads `AzureOpenAI` from `backend/src/GutAI.Api/appsettings.json` and overlays `backend/src/GutAI.Api/appsettings.Development.json`; existing environment variables override those values, and `AZURE_OPENAI_ENDPOINT` overrides the endpoint. Pricing defaults to $0.20 input / $1.20 output per 1M tokens for the `gpt-6-luna` deployment; override with `EVAL_INPUT_PER_1M` and `EVAL_OUTPUT_PER_1M`. `EVAL_SUITE` defaults to `all` and `EVAL_REPEAT` to `1`.
 - The Azure CLI login is required; Docker is required for agent evals. If Azurite is not listening on `127.0.0.1:10002`, the runner starts a temporary container and removes it on exit. `GUTAI_EVAL_STORAGE` defaults to `UseDevelopmentStorage=true`.
 - Reports are written to `eval-reports/<UTC timestamp>/`. `scripts/run-ai-evals.sh` exits `0` when all executed gates pass, `1` when at least one gate fails, and `2` when a prerequisite or configuration is missing. Through `make`, any non-zero result shows as make's own exit status `2`; the printed summary says which gate failed. `make evals` runs both parts even if the photo gate fails. The photo gate runs against a temporary copy of `golden-images`, leaving `golden-images/.cache` untouched; it takes about 2 minutes and costs about $0.02. Agent evals take about 4 minutes and cost about $0.05 per repeat.
 

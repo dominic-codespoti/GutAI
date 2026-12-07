@@ -99,12 +99,12 @@ param azureOpenAIEndpoint string = ''
 param azureContentUnderstandingEndpoint string = ''
 
 @description('Azure OpenAI deployment evaluated by `make evals` as required by AGENTS.md §18')
-param azureOpenAIDeploymentName string = 'gpt-5.4-mini'
+param azureOpenAIDeploymentName string = 'gpt-6-luna'
 
-@description('USD per 1M tokens for this deployment (gpt-5.6-luna list price for gpt-5.4-mini); empty disables cost estimation and the cost alert.')
+@description('USD per 1M tokens for this deployment; empty disables cost estimation and the cost alert.')
 param azureOpenAIInputPer1M string = '0.20'
 
-@description('USD per 1M tokens for this deployment (gpt-5.6-luna list price for gpt-5.4-mini); empty disables cost estimation and the cost alert.')
+@description('USD per 1M tokens for this deployment; empty disables cost estimation and the cost alert.')
 param azureOpenAIOutputPer1M string = '1.20'
 
 @description('Azure AI Foundry project endpoint URL')

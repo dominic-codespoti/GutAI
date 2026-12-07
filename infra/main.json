@@ -65,7 +65,7 @@
     },
     "azureOpenAIDeploymentName": {
       "type": "string",
-      "defaultValue": "gpt-5.4-mini",
+      "defaultValue": "gpt-6-luna",
       "metadata": {
         "description": "Azure OpenAI deployment evaluated by `make evals` as required by AGENTS.md §18"
       }
@@ -74,14 +74,14 @@
       "type": "string",
       "defaultValue": "0.20",
       "metadata": {
-        "description": "USD per 1M tokens for this deployment (gpt-5.6-luna list price for gpt-5.4-mini); empty disables cost estimation and the cost alert."
+        "description": "USD per 1M tokens for this deployment; empty disables cost estimation and the cost alert."
       }
     },
     "azureOpenAIOutputPer1M": {
       "type": "string",
       "defaultValue": "1.20",
       "metadata": {
-        "description": "USD per 1M tokens for this deployment (gpt-5.6-luna list price for gpt-5.4-mini); empty disables cost estimation and the cost alert."
+        "description": "USD per 1M tokens for this deployment; empty disables cost estimation and the cost alert."
       }
     },
     "foundryProjectEndpoint": {
